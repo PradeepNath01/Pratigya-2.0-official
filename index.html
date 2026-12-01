@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>प्रतिज्ञा 2.0 – Nepal National Tech-Fest &amp; Exhibition</title>
+<meta name="description" content="Nepal National Tech-Fest &amp; Exhibition by the School of Engineering, Far Western University. Open level national competitions for all colleges and schools across Nepal.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&amp;family=Space+Grotesk:wght@500;700&amp;family=Noto+Sans+Devanagari:wght@600;800&amp;display=swap" rel="stylesheet">
+<style>
+:root{--bg:#040a1c;--panel:rgba(8,18,46,.78);--ink:#eef4ff;--mut:#93a7cf;--blue:#3b82ff;--cyan:#38e1ff;--glass:rgba(255,255,255,.045);--line:rgba(140,180,255,.16);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font-family:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;overflow-x:hidden}
+h1,h2,h3,h4,.disp{font-family:'Space Grotesk','Manrope',system-ui,sans-serif;letter-spacing:-.02em}
+.dev{font-family:'Noto Sans Devanagari','Manrope',system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.bg{position:fixed;inset:0;z-index:-3;background:radial-gradient(60% 50% at 80% 10%,rgba(59,130,255,.28),transparent),radial-gradient(50% 45% at 5% 60%,rgba(56,225,255,.12),transparent),linear-gradient(160deg,#050c24,#040a1c 55%,#06143a);background-size:140% 140%;animation:shift 30s ease-in-out infinite}
+.grid{position:fixed;inset:0;z-index:-2;background-image:linear-gradient(rgba(120,170,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(120,170,255,.06) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse at 60% 20%,#000,transparent 70%);mask-image:radial-gradient(ellipse at 60% 20%,#000,transparent 70%)}
+body::after{content:"";position:fixed;inset:0;z-index:70;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence baseFrequency='.8' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.floats{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.sh{position:absolute;opacity:.3;animation:float 16s ease-in-out infinite}
+.s1{width:84px;height:84px;border:1px solid var(--blue);border-radius:20px;left:4%;top:42%}
+.s2{width:120px;height:120px;border:1px dashed var(--cyan);border-radius:50%;right:3%;top:64%;animation-delay:-6s}
+.s3{width:46px;height:46px;background:linear-gradient(135deg,var(--blue),transparent);border-radius:12px;left:46%;top:86%;animation-delay:-3s}
+@keyframes shift{50%{background-position:100% 100%}}
+@keyframes float{50%{transform:translateY(-24px) rotate(12deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes lift{50%{transform:translateZ(calc(var(--z) + 28px))}}
+@keyframes pulse{50%{box-shadow:0 0 0 12px rgba(59,130,255,0),0 8px 34px rgba(59,130,255,.6)}}
+@keyframes dot{50%{opacity:.3}}
+@keyframes trace{to{stroke-dashoffset:-500}}
+@keyframes mq{to{transform:translateX(-50%)}}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}}
+.prog{position:fixed;left:0;top:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--blue),var(--cyan));z-index:90}
+nav{position:fixed;z-index:60;top:calc(env(safe-area-inset-top,0px) + 14px);left:50%;transform:translateX(-50%);width:min(1120px,calc(100% - 28px));display:flex;align-items:center;justify-content:space-between;padding:10px 12px 10px 24px;border-radius:999px;background:rgba(6,14,38,.55);border:1px solid var(--line);-webkit-backdrop-filter:blur(20px) saturate(140%);backdrop-filter:blur(20px) saturate(140%);transition:background .3s,box-shadow .3s}
+nav.sc{background:rgba(6,14,38,.85);box-shadow:0 14px 50px rgba(0,0,0,.45)}
+.brand{font-weight:800;font-size:1.2rem;background:linear-gradient(90deg,#fff,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.links{display:flex;gap:16px;align-items:center;font-size:.9rem;font-weight:500;color:var(--mut)}
+.links a:not(.btn){transition:color .25s}.links a:not(.btn):hover{color:#fff}
+.burger{display:none;background:var(--glass);border:1px solid var(--line);border-radius:50%;width:42px;height:42px;color:#fff;font-size:1.2rem;cursor:pointer}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;cursor:pointer;font:inherit;font-weight:700;font-size:.95rem;padding:15px 28px;border-radius:999px;color:#fff;background:linear-gradient(135deg,#3b82ff,#2358e6 60%,#1fb6e8);box-shadow:0 8px 30px rgba(59,130,255,.45),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .3s,box-shadow .3s}
+.btn::after{content:"";position:absolute;top:0;left:-70%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);transition:left .7s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 14px 44px rgba(56,225,255,.5),inset 0 1px 0 rgba(255,255,255,.4)}
+.btn:hover::after{left:130%}
+.btn.glow{animation:pulse 2.8s ease-in-out infinite}
+.btn.ghost{background:var(--glass);border:1px solid var(--line);box-shadow:none;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.btn.ghost:hover{border-color:var(--cyan);box-shadow:0 0 30px rgba(56,225,255,.25)}
+.btn.sm{padding:10px 20px;font-size:.85rem}
+.live{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 10px #4ade80;animation:dot 1.4s infinite}
+.hero{min-height:100svh;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:20px;padding:140px 5vw 60px;max-width:1280px;margin:0 auto;position:relative}
+.hero::before{content:"";position:absolute;inset:-20% -50%;pointer-events:none;background:radial-gradient(500px circle at var(--mx,70%) var(--my,30%),rgba(59,130,255,.16),transparent 60%)}
+.copy>*{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.copy>:nth-child(2){animation-delay:.1s}.copy>:nth-child(3){animation-delay:.2s}.copy>:nth-child(4){animation-delay:.3s}.copy>:nth-child(5){animation-delay:.4s}.copy>:nth-child(6){animation-delay:.5s}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:8px 18px;border-radius:999px;background:var(--glass);border:1px solid var(--line);color:#bcd2ff;font-size:.85rem;font-weight:500;margin-bottom:22px}
+h1{font-size:clamp(3.4rem,11vw,7.6rem);line-height:1.08;margin:0 0 14px;font-weight:800;letter-spacing:0;background:linear-gradient(100deg,#fff 15%,#8fbcff 55%,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 30px rgba(59,130,255,.4))}
+h2.sub{font-size:clamp(1.05rem,2.6vw,1.55rem);letter-spacing:.06em;margin:0 0 16px;font-weight:700}
+.lead{color:var(--mut);max-width:520px;font-size:1.05rem;margin:0 0 30px}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:34px}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{padding:9px 16px;border-radius:14px;background:var(--glass);border:1px solid var(--line);font-size:.82rem;color:var(--mut)}
+.chip b{color:#fff;margin-right:6px}
+.scene{perspective:1300px;height:min(560px,70vw);display:grid;place-items:center}
+.stack{position:relative;width:min(340px,62vw);aspect-ratio:1;transform-style:preserve-3d;transform:rotateX(calc(58deg + var(--rx,0deg))) rotateZ(calc(-38deg + var(--ry,0deg)));transition:transform .25s ease-out}
+.ly{position:absolute;inset:0;border-radius:26px;border:1px solid rgba(130,185,255,.4);background:linear-gradient(135deg,rgba(59,130,255,.22),rgba(56,225,255,.05));box-shadow:inset 0 0 50px rgba(59,130,255,.25),0 0 60px rgba(59,130,255,.15);transform:translateZ(var(--z));animation:lift 7s ease-in-out infinite;animation-delay:var(--d)}
+.l1{--z:0px;--d:0s;background-image:linear-gradient(rgba(120,170,255,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(120,170,255,.18) 1px,transparent 1px);background-size:34px 34px}
+.l2{--z:70px;--d:-1.5s}
+.l2 svg{position:absolute;inset:0;width:100%;height:100%}
+.l2 path{fill:none;stroke:var(--cyan);stroke-width:2;stroke-dasharray:50 450;animation:trace 5s linear infinite}
+.l3{--z:140px;--d:-3s;inset:27%;display:grid;place-items:center;background:linear-gradient(135deg,#3b82ff,#0f2f8f);box-shadow:0 0 70px rgba(59,130,255,.8),inset 0 0 20px rgba(255,255,255,.3);font:800 clamp(1.8rem,5vw,3rem)/1 'Space Grotesk',sans-serif}
+.mq{overflow:hidden;border-block:1px solid var(--line);background:rgba(255,255,255,.02);padding:18px 0}
+.mt{display:flex;width:max-content;animation:mq 38s linear infinite}
+.mq:hover .mt{animation-play-state:paused}
+.mt span{padding:0 28px;font:500 1.05rem 'Space Grotesk',sans-serif;color:var(--mut);white-space:nowrap}
+.mt span::before{content:"◆";color:var(--blue);margin-right:28px;font-size:.7rem}
+section.sec{padding:110px 5vw;max-width:1200px;margin:0 auto}
+.head{margin-bottom:48px;max-width:640px}
+.head::before{content:"";display:block;width:44px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--blue),var(--cyan));margin-bottom:18px}
+.head h3{font-size:clamp(2rem,5vw,3.2rem);line-height:1.12;margin:0 0 12px;font-weight:700}
+.head p{margin:0;color:var(--mut)}
+.glass{position:relative;overflow:hidden;background:var(--glass);border:1px solid var(--line);border-radius:24px;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);transition:transform .4s cubic-bezier(.2,.7,.2,1),border-color .4s,box-shadow .4s}
+.glass::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(360px circle at var(--x,50%) var(--y,0%),rgba(59,130,255,.26),transparent 45%)}
+.glass:hover::before{opacity:1}
+.lift:hover{transform:translateY(-8px);border-color:rgba(56,225,255,.5);box-shadow:0 26px 70px rgba(20,80,255,.3)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px}
+.card{display:flex;flex-direction:column}
+.artw{overflow:hidden;border-bottom:1px solid var(--line)}
+.art{display:block;width:100%;height:auto;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.card:hover .art{transform:scale(1.06)}
+.body{padding:28px;display:flex;flex-direction:column;gap:14px;flex:1;position:relative}
+.body h4{margin:0;font-size:1.4rem}
+.body p{margin:0;color:var(--mut);font-size:.95rem}
+.elig{list-style:none;margin:0;padding:14px 16px;border-radius:14px;background:rgba(59,130,255,.1);border:1px solid rgba(59,130,255,.18);font-size:.85rem;color:#c9dbff}
+.elig li+li{margin-top:4px}
+.body .btn{margin-top:auto;width:100%}
+.ph{color:var(--cyan);border-bottom:1px dashed rgba(56,225,255,.6)}
+.split{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:center}
+.txt p{color:var(--mut);margin:0 0 16px}
+.cells{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.cells>div{background:var(--panel);padding:28px;transition:background .3s}
+.cells>div:hover{background:rgba(20,50,130,.55)}
+.pg{grid-template-columns:1fr 1fr}
+.cells b{display:block;font-size:1.5rem;color:var(--cyan);margin-bottom:8px}
+.cells h4{margin:0 0 6px;font-size:1.1rem}
+.cells p{margin:0;font-size:.9rem;color:var(--mut)}
+.gl{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.gl ul{margin:0;padding:0;list-style:none}
+.gl li{padding:10px 0 10px 26px;position:relative;color:#c9dbff;font-size:.92rem}
+.gl li::before{content:"";position:absolute;left:2px;top:19px;width:8px;height:8px;border-radius:2px;background:linear-gradient(135deg,var(--blue),var(--cyan))}
+.regw{display:grid;grid-template-columns:.9fr 1.3fr;gap:20px;padding:12px}
+.regl{padding:32px;background:linear-gradient(160deg,rgba(59,130,255,.3),rgba(59,130,255,.04));border-radius:18px}
+.regl h3{margin:0 0 12px;font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.12}
+.regl p{margin:0 0 10px;color:#c9dbff}
+.rows{display:flex;flex-direction:column}
+.row{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:24px 22px;border-bottom:1px solid var(--line);border-radius:14px;transition:background .3s}
+.row:last-child{border:0}.row:hover{background:rgba(59,130,255,.1)}
+.row h4{margin:0;font-size:1.15rem}.row p{margin:2px 0 0;color:var(--mut);font-size:.88rem}
+.faq{max-width:820px}
+.fq{margin-bottom:14px}
+.fq button{all:unset;box-sizing:border-box;width:100%;padding:22px 26px;display:flex;justify-content:space-between;gap:16px;align-items:center;cursor:pointer;font-weight:700}
+.fq button:focus-visible{outline:2px solid var(--cyan);outline-offset:-2px;border-radius:24px}
+.fq button span{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(59,130,255,.2);transition:transform .35s,background .3s}
+.fq.open{border-color:rgba(56,225,255,.45)}
+.fq.open button span{transform:rotate(45deg);background:var(--blue)}
+.fa{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s ease}
+.fq.open .fa{grid-template-rows:1fr}.fa>div{overflow:hidden}
+.fa p{margin:0;padding:0 26px 24px;color:var(--mut);font-size:.95rem}
+.ct{padding:30px}.ct h4{margin:0 0 8px;font-size:1.15rem}.ct p{margin:0 0 4px;color:var(--mut);font-size:.92rem}
+footer{position:relative;overflow:hidden;border-top:1px solid var(--line);background:rgba(4,10,28,.8);padding:70px 5vw 36px}
+footer::after{content:"प्रतिज्ञा 2.0";position:absolute;left:50%;bottom:-.28em;transform:translateX(-50%);font:800 clamp(5rem,22vw,17rem)/1 'Noto Sans Devanagari',sans-serif;white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(120,170,255,.12);pointer-events:none}
+.fg{position:relative;z-index:1;max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px}
+.fg h5{margin:0 0 14px;font-size:1rem}
+.fg p,.fg a{color:var(--mut);font-size:.9rem;display:block;margin:0 0 8px}
+.fg a:hover{color:var(--cyan)}
+.soc{display:flex;gap:10px;flex-wrap:wrap}
+.soc a{margin:0;padding:8px 16px;border-radius:999px;background:var(--glass);border:1px solid var(--line);transition:.25s}
+.soc a:hover{background:var(--blue);color:#fff;transform:translateY(-2px)}
+.cr{position:relative;z-index:1;max-width:1200px;margin:40px auto 90px;padding-top:22px;border-top:1px solid var(--line);color:var(--mut);font-size:.82rem}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 24px);transform:translate(-50%,30px);opacity:0;pointer-events:none;z-index:95;max-width:90vw;padding:14px 22px;border-radius:16px;background:rgba(8,18,46,.96);border:1px solid var(--cyan);box-shadow:0 10px 40px rgba(56,225,255,.25);font-size:.9rem;transition:.35s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1),border-color .4s,box-shadow .4s}
+.rv.in{opacity:1;transform:none}
+.rv.in.lift:hover{transform:translateY(-8px)}
+.sp{transform-box:fill-box;transform-origin:center;animation:spin 18s linear infinite}
+.fl{animation:float 7s ease-in-out infinite}
+@media(max-width:900px){
+.hero{grid-template-columns:1fr;padding-top:120px}.scene{height:380px;margin-top:10px}
+.links{position:fixed;inset:0;flex-direction:column;justify-content:center;gap:26px;font-size:1.3rem;background:rgba(4,10,28,.97);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);opacity:0;pointer-events:none;transition:opacity .35s}
+.links.open{opacity:1;pointer-events:auto}
+.burger{display:block;position:relative;z-index:61}
+.split,.regw,.fg{grid-template-columns:1fr}
+section.sec{padding:76px 5vw}
+}
+@media(max-width:520px){.pg{grid-template-columns:1fr}.cta .btn{width:100%}.row{flex-direction:column;align-items:stretch}.row .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}html{scroll-behavior:auto}.rv,.copy>*{opacity:1;transform:none}}
+</style>
+<style>
+:root{--bg:#f4f7fb;--panel:#fff;--ink:#172b46;--mut:#5d6e83;--blue:#174e91;--cyan:#16877f;--glass:rgba(255,255,255,.92);--line:#dce5ef;color-scheme:light}
+html{scroll-padding-top:94px}
+body{background:var(--bg);color:var(--ink);line-height:1.75}
+.bg{background:radial-gradient(ellipse at 82% 4%,rgba(27,105,173,.09),transparent 36%),linear-gradient(180deg,#f9fbfe 0%,#f2f6fa 100%);animation:none}
+.grid,.floats,body::after{display:none}
+nav{background:rgba(255,255,255,.96);border-color:#dbe4ed;box-shadow:0 6px 24px rgba(24,49,78,.08);backdrop-filter:blur(14px)}
+nav.sc{background:rgba(255,255,255,.98);box-shadow:0 8px 26px rgba(24,49,78,.12)}
+.brand{background:linear-gradient(100deg,#173e70,#16877f);-webkit-background-clip:text;background-clip:text}
+.links{color:#53677f}
+.burger{color:#234762;border-color:#d7e2eb;background:#f4f7fb}
+.btn{background:linear-gradient(110deg,#174e91,#176f83);box-shadow:0 5px 16px rgba(23,78,145,.17);transition:transform .2s,box-shadow .2s}
+.btn:hover{box-shadow:0 8px 22px rgba(23,78,145,.24);transform:translateY(-2px)}
+.btn::after,.btn.glow{animation:none}
+.btn.ghost{color:#21486f;background:#fff;border:1px solid #cbd9e6;box-shadow:none}
+.btn.ghost:hover{border-color:#16877f;box-shadow:0 4px 14px rgba(22,135,127,.1)}
+.live{background:#21866d;box-shadow:0 0 0 3px rgba(33,134,109,.12);animation:none}
+.hero{min-height:84svh;padding-top:132px;padding-bottom:72px;max-width:1200px}
+.hero::before{display:none}
+.nepal-backdrop{position:absolute;inset:auto 0 0;height:min(68vh,620px);z-index:0;overflow:hidden;pointer-events:none}
+.nepal-art{position:absolute;right:-1%;bottom:-15%;width:min(820px,76vw);height:auto;mix-blend-mode:multiply;opacity:.2}
+.hero .copy,.hero .scene{position:relative;z-index:1}
+.pill{background:rgba(237,244,247,.88);border:1px solid #d8e6e9;border-left:3px solid #b94a3b;color:#315b68}
+.pill-en{font:700 .72rem 'Manrope',sans-serif;letter-spacing:.1em;color:#8a5960}
+h1{background:linear-gradient(100deg,#163d6d 14%,#176b83 88%);-webkit-background-clip:text;background-clip:text;filter:none}
+h2.sub{color:#29445f;letter-spacing:.035em}
+.lead{color:#52657a;font-size:1.08rem;max-width:590px}
+.chip{background:#fff;border-color:#e0e7ef;color:#53677f}
+.chip b{color:#214b76}
+.scene{height:min(500px,64vw)}
+.stack{width:min(320px,58vw)}
+.ly{border-color:rgba(37,103,145,.25);background:linear-gradient(135deg,rgba(57,136,172,.12),rgba(22,135,127,.035));box-shadow:inset 0 0 36px rgba(37,103,145,.08),0 12px 35px rgba(28,71,107,.08)}
+.l1{background-image:linear-gradient(rgba(48,108,144,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(48,108,144,.1) 1px,transparent 1px)}
+.l3{background:linear-gradient(145deg,#28699a,#174e91);box-shadow:0 12px 34px rgba(23,78,145,.24),inset 0 0 20px rgba(255,255,255,.2)}
+.mq{display:none}
+section.sec{padding:88px 5vw;max-width:1200px}
+.head{margin-bottom:34px}
+.head::before{background:#16877f}
+.head h3{color:#193b5d}
+.head p{color:#5d6e83}
+.glass{background:#fff;border-color:#e0e7ef;box-shadow:0 8px 28px rgba(24,49,78,.045);backdrop-filter:none}
+.glass::before{display:none}
+.lift:hover{border-color:#b8d2dc;box-shadow:0 16px 36px rgba(24,49,78,.09)}
+.artw{border-color:#e0e7ef}
+.body{gap:12px}
+.body h4,.cells h4,.row h4,.ct h4{color:#203d5c}
+.body p,.cells p,.row p,.ct p{color:#5d6e83}
+.elig{background:#f2f7f8;border-color:#dce9e9;color:#3f5d69}
+.elig li+li{margin-top:5px}
+.ph{color:#65798b;border-bottom:0;font-weight:600}
+.split{gap:64px}
+.cells{background:#e2e9f0;border-color:#e2e9f0}
+.cells>div{background:#fff}
+.cells>div:hover{background:#f5f9fb}
+.cells b{color:#16877f}
+.gl li{color:#3f566f}
+.gl li::before{background:#16877f}
+.regw{padding:16px}
+.regl{background:linear-gradient(145deg,#edf4f8,#f6f9fb);border:1px solid #e1e9ef}
+.regl p{color:#53677f}
+.row{border-color:#e7edf2}
+.row:hover{background:#f5f9fb}
+.fq.open{border-color:#b9d5d8}
+.fq button span{background:#edf4f7;color:#23566e}
+.fq.open button span{background:#176f83;color:white}
+.fa p{color:#5d6e83}
+footer{background:#172d47;border-color:#25425f}
+.fg p,.fg a,.cr{color:#c0ccda}
+.fg a:hover{color:#fff}
+.soc a{border-color:#49617b;color:#e3eaf1}
+.soc a:hover{background:#176f83}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.gallery a{display:block;overflow:hidden;border:1px solid #dce5ef;border-radius:18px;background:#eef4f7}
+.gallery img{display:block;width:100%;height:230px;object-fit:cover;transition:transform .45s ease}
+.gallery a:hover img{transform:scale(1.04)}
+.stats{grid-template-columns:repeat(5,1fr)}
+.stats>div{text-align:center}
+.stats b{font-size:clamp(1.35rem,3vw,2rem)}
+.sponsors{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}
+.sponsors .glass{padding:22px}
+.sponsors h4{margin:0 0 8px;color:#203d5c;font-size:1.05rem}
+.sponsors b{display:block;margin-bottom:10px;color:#16877f;font-size:1.25rem}
+.sponsors p{margin:0;color:#5d6e83;font-size:.86rem}
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;padding-top:124px}
+  .scene{height:350px}
+  .nepal-backdrop{height:48vh}
+  .nepal-art{right:-10%;bottom:-12%;width:min(700px,90vw);opacity:.16}
+  .links{position:absolute;inset:auto;top:calc(100% + 10px);right:0;left:auto;bottom:auto;width:min(360px,calc(100vw - 28px));min-height:0;padding:22px;gap:12px;font-size:1rem;background:#fff;color:#29445f;border:1px solid #dce5ef;border-radius:20px;box-shadow:0 16px 40px rgba(24,49,78,.15)}
+  .links a:not(.btn){padding:7px 10px}
+  .links.open{opacity:1;pointer-events:auto}
+  section.sec{padding:70px 5vw}
+  .gallery{grid-template-columns:repeat(2,1fr)}
+  .stats{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:520px){
+  .hero{padding-left:6vw;padding-right:6vw}
+  h1{font-size:clamp(3.2rem,15vw,5.1rem)}
+  .scene{height:300px}
+  .nepal-backdrop{height:38vh}
+  .nepal-art{right:-18%;bottom:-10%;width:112vw;opacity:.13}
+  .stack{width:min(270px,68vw)}
+  section.sec{padding:58px 6vw}
+  .body{padding:22px}
+  .gallery{grid-template-columns:1fr}
+  .gallery img{height:260px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+}
+@media(prefers-reduced-motion:reduce){.rv,.copy>*{opacity:1;transform:none}}
+.registration-dialog{width:min(760px,calc(100% - 28px));max-height:min(90vh,900px);padding:0;border:1px solid #dce5ef;border-radius:24px;background:#fff;color:#203d5c;box-shadow:0 24px 80px rgba(20,45,75,.25)}
+.registration-dialog::backdrop{background:rgba(15,35,58,.58);backdrop-filter:blur(4px)}
+.dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;padding:24px 28px 16px;border-bottom:1px solid #e7edf2}
+.dialog-head h2{margin:0 0 4px;font-size:1.55rem}
+.dialog-head p{margin:0;color:#5d6e83;font-size:.9rem}
+.dialog-close{flex:none;width:40px;height:40px;border:1px solid #dce5ef;border-radius:50%;background:#f4f7fb;color:#29445f;font-size:1.2rem;cursor:pointer}
+.registration-form{padding:20px 28px 28px;max-height:calc(90vh - 106px);overflow:auto}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.form-field{display:flex;flex-direction:column;gap:6px;color:#29445f;font-size:.88rem;font-weight:700}
+.form-field.full{grid-column:1/-1}
+.form-field input,.form-field select,.form-field textarea{width:100%;padding:12px 13px;border:1px solid #cbd9e6;border-radius:12px;background:#fff;color:#203d5c;font:500 .95rem 'Manrope',sans-serif}
+.form-field textarea{min-height:100px;resize:vertical}
+.form-field input:focus,.form-field select:focus,.form-field textarea:focus{outline:2px solid rgba(22,135,127,.3);border-color:#16877f}
+.form-help{margin:0;color:#65798b;font-size:.8rem;font-weight:400}
+.form-intro{margin:0 0 14px;color:#53677f;font-size:.85rem}
+.payment-note{padding:14px 16px;border:1px solid #dce9e9;border-radius:12px;background:#f2f7f8;color:#3f5d69;font-size:.85rem}
+.payment-note strong{color:#203d5c}
+.schedule-panel{max-width:820px;padding:28px}
+.schedule-panel h4{margin:0 0 8px;color:#203d5c}
+.schedule-panel p{margin:0 0 16px;color:#5d6e83}
+.schedule-panel .btn:disabled{cursor:not-allowed;opacity:.62;transform:none;box-shadow:none}
+.registration-section{margin:20px 0 0;padding:16px;border:1px solid #e2e9f0;border-radius:16px}
+.registration-section legend{padding:0 8px;color:#203d5c;font-weight:800}
+.registration-consent{display:flex;align-items:flex-start;gap:10px;margin:18px 0;color:#53677f;font-size:.85rem}
+.registration-consent input{margin-top:5px;accent-color:#176f83}
+.registration-actions{display:flex;justify-content:flex-end;gap:12px;flex-wrap:wrap}
+.registration-feedback{margin:0 0 16px;color:#9f2d2d;font-weight:700}
+.registration-feedback.success{padding:14px;border:1px solid #b8d9cb;border-radius:12px;background:#f0f8f3;color:#226144}
+[hidden]{display:none!important}
+@media(max-width:520px){.dialog-head{padding:20px 18px 14px}.registration-form{padding:18px;max-height:calc(90vh - 94px)}.form-grid{grid-template-columns:1fr}.form-field.full{grid-column:auto}.registration-section{padding:12px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b82ff"/><stop offset="1" stop-color="#38e1ff"/></linearGradient>
+<linearGradient id="gB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d2158"/><stop offset="1" stop-color="#050f33"/></linearGradient>
+</defs></svg>
+<div class="bg"></div><div class="grid"></div>
+<div class="floats" aria-hidden="true"><div class="sh s1"></div><div class="sh s2"></div><div class="sh s3"></div></div>
+<div class="prog" id="prog"></div>
+
+<nav id="nav">
+  <a href="#top" class="brand dev">प्रतिज्ञा 2.0</a>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
+  <div class="links" id="links">
+    <a href="#competitions">Competitions</a><a href="#ideaverse-themes">Ideathon themes</a><a href="#program">Programme</a><a href="#benefits">Benefits</a><a href="#program-schedule">Schedule</a><a href="#about">About</a><a href="#gallery">Gallery</a><a href="#sponsors">Sponsors</a><a href="#contact">Contact</a>
+    <a href="#register" class="btn sm">Registration details</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="nepal-backdrop" aria-hidden="true">
+    <img class="nepal-art" src="public/nepal-himalaya.png" alt="">
+  </div>
+  <div class="copy">
+    <span class="pill dev">विद्यार्थी नवप्रवर्तन महोत्सव <span class="pill-en">· NEPAL</span></span>
+    <h1 class="dev">प्रतिज्ञा 2.0</h1>
+    <h2 class="sub">NEPAL NATIONAL TECH-FEST &amp; EXHIBITION</h2>
+    <p class="lead">A platform for students across Nepal to turn ideas into working projects, present engineering models and build technology solutions together. Organised by the School of Engineering, Far Western University.</p>
+    <div class="cta"><a href="#register" class="btn">Registration details</a><a href="#competitions" class="btn ghost">Explore competitions</a></div>
+    <div class="chips"><span class="chip"><b>5,000+</b>People reached</span><span class="chip"><b>500K+</b>Social media reach</span><span class="chip"><b>30+</b>Schools &amp; colleges</span></div>
+  </div>
+  <div class="scene" aria-hidden="true"><div class="stack" id="stack">
+    <div class="ly l1"></div>
+    <div class="ly l2"><svg viewBox="0 0 340 340"><path d="M0 90H100L130 120H240"/><path d="M340 250H230L200 220H110" style="animation-delay:-2s"/><path d="M90 340V230L120 200" style="animation-delay:-3.5s"/><path d="M250 0V100L220 130" style="animation-delay:-1s"/></svg></div>
+    <div class="ly l3">2.0</div>
+  </div></div>
+</header>
+
+<section class="sec" id="competitions">
+  <div class="head rv"><h3>Find your way to take part</h3><p>Choose the format that best fits your idea, skills and interests. Participation is open to students from schools and colleges across Nepal; final team and eligibility rules will be published by the committee.</p></div>
+  <div class="cards">
+    <article class="glass lift card rv">
+      <div class="artw"><svg class="art" viewBox="0 0 400 220" role="img" aria-label="Illustration of project exhibition screens"><rect width="400" height="220" fill="url(#gB)"/>
+        <g fill="rgba(59,130,255,.14)" stroke="url(#gA)" stroke-width="2"><rect x="30" y="70" width="90" height="80" rx="8"/><rect x="155" y="44" width="90" height="106" rx="8"/><rect x="280" y="70" width="90" height="80" rx="8"/></g>
+        <path d="M44 92h40M44 108h60M44 124h30M294 92h40M294 108h60M294 124h30" stroke="#38e1ff" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+        <g class="fl"><circle cx="200" cy="86" r="20" fill="url(#gA)"/><rect x="192" y="110" width="16" height="8" rx="3" fill="#38e1ff"/></g>
+        <path d="M20 176H380M60 176v14M340 176v14" stroke="url(#gA)" stroke-width="2"/></svg></div>
+      <div class="body"><h4>Project Exhibition &amp; Model Making Competition</h4>
+        <p>Present a project, prototype or physical model that addresses a real need. Demonstrate its design, function and practical application to the judging panel and visitors.</p>
+        <ul class="elig"><li>Projects and physical models compete under the same competition</li><li>Team size and display requirements: <span class="ph">To be announced</span></li></ul>
+        <button class="btn" data-reg="exhibition">Register for exhibition / model making</button></div>
+    </article>
+    <article class="glass lift card rv">
+      <div class="artw"><svg class="art" viewBox="0 0 400 220" role="img" aria-label="Idea-verse lightbulb and idea illustration"><rect width="400" height="220" fill="url(#gB)"/>
+        <g class="sp" style="animation-duration:30s"><circle cx="200" cy="110" r="78" fill="none" stroke="url(#gA)" stroke-width="5" stroke-dasharray="14 8"/></g>
+        <circle cx="200" cy="110" r="60" fill="rgba(59,130,255,.1)" stroke="#38e1ff" stroke-width="1.5"/>
+        <path d="M177 99a23 23 0 1 1 46 0c0 10-6 15-11 21-3 3-4 7-4 10h-16c0-3-1-7-4-10-5-6-11-11-11-21zm17 39h12m-10 7h8" fill="none" stroke="url(#gA)" stroke-width="4" stroke-linecap="round"/>
+        <text x="200" y="178" text-anchor="middle" font-family="monospace" font-size="14" fill="#93a7cf">IDEAS INTO IMPACT</text></svg></div>
+      <div class="body"><h4>Idea-verse 2026</h4>
+        <p>An ideathon for teams to identify real-world challenges, develop original and practical solutions, and present their ideas to a judging panel.</p>
+        <ul class="elig"><li>Challenge-based ideation and final pitch</li><li>Team size and rules: <span class="ph">To be announced</span></li></ul>
+        <button class="btn" data-reg="hackathon">Register for Idea-verse 2026</button></div>
+    </article>
+  </div>
+</section>
+
+<section class="sec" id="exhibition-themes">
+  <div class="head rv"><h3>PRATIGYA 2.0 – Exhibition Competition Themes</h3><p>Select one theme for your project exhibition or model making entry.</p></div>
+  <div class="cards">
+    <article class="glass lift card rv">
+      <div class="body"><h4>THEME 1: Sustainable and Climate-Resilient Infrastructure</h4>
+        <p><strong>Engineering a Sustainable, Resilient and Climate-Adaptive Future</strong></p>
+        <p>Innovative, environmentally responsible and disaster-resilient infrastructure solutions.</p>
+        <ul class="elig"><li>Earthquake resistance and disaster resilience</li><li>Sustainable roads, bridges and transportation</li><li>Flood control, river training and water management</li><li>Climate-resilient urban infrastructure</li><li>Green buildings and eco-friendly materials</li><li>Renewable energy and sustainable hydropower</li><li>Landslide mitigation and slope stabilization</li><li>Rainwater harvesting and sustainable drainage</li><li>BIM planning, design and lifecycle management</li></ul>
+      </div>
+    </article>
+    <article class="glass lift card rv">
+      <div class="body"><h4>THEME 2: Smart Cities and Intelligent Built Environment</h4>
+        <p><strong>Integrating Engineering, Digital Technologies and Intelligent Infrastructure</strong></p>
+        <p>Intelligent, efficient and sustainable urban environments enabled by emerging technologies.</p>
+        <ul class="elig"><li>Smart city planning and digital urban development</li><li>BIM, smart infrastructure and digital twins</li><li>IoT-based buildings and infrastructure</li><li>Intelligent transportation and traffic management</li><li>Automated parking and smart mobility</li><li>Smart water, drainage and waste management</li><li>Robotics and construction automation</li><li>Sensor-based structural health monitoring</li><li>GIS and BIM integration</li><li>3D, 4D and 5D BIM applications</li></ul>
+      </div>
+    </article>
+    <article class="glass lift card rv">
+      <div class="body"><h4>THEME 3: Innovative Architecture and Future Habitat</h4>
+        <p><strong>Reimagining Sustainable, Affordable and Resilient Living Spaces</strong></p>
+        <p>Creative architecture, advanced building technologies and future-ready living environments.</p>
+        <ul class="elig"><li>Futuristic and innovative architecture</li><li>Sustainable and energy-efficient buildings</li><li>Affordable and low-cost housing</li><li>Green architecture and passive design</li><li>Disaster-resilient housing and settlements</li><li>Modular and prefabricated construction</li><li>Vertical cities and space-efficient housing</li><li>Parametric and computational design</li><li>BIM visualization and performance analysis</li><li>Integrated architectural and structural BIM workflows</li><li>Sustainable settlements and adaptive reuse</li></ul>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="sec" id="ideaverse-themes">
+  <div class="head rv"><h3>Idea-verse 2026 · Ideathon Themes</h3><p>Choose a theme and develop a practical idea that responds to a real-world challenge.</p></div>
+  <div class="cards">
+    <article class="glass lift card rv">
+      <div class="body"><h4>Theme 01: Digital Innovation and Emerging Technologies</h4>
+        <p><strong>Leveraging AI, IoT and Digital Solutions for Real-World Challenges.</strong></p>
+        <ul class="elig"><li>Artificial Intelligence and Machine Learning</li><li>Software, Mobile Applications and Digital Platforms</li><li>Robotics, Automation and IoT</li><li>Cybersecurity and Data-driven Solutions</li></ul>
+      </div>
+    </article>
+    <article class="glass lift card rv">
+      <div class="body"><h4>Theme 02: Entrepreneurship and Business Innovation</h4>
+        <p><strong>Technology-Driven Ideas for Economic Growth and New Opportunities.</strong></p>
+        <ul class="elig"><li>Technology-based Startups and Business Models</li><li>E-commerce and Digital Marketplaces</li><li>FinTech and Digital Payment Solutions</li><li>Local Business Transformation</li><li>Employment and Skill Development Platforms</li></ul>
+      </div>
+    </article>
+    <article class="glass lift card rv">
+      <div class="body"><h4>Theme 03: Social Innovation and Community Development</h4>
+        <p><strong>Using Technology to Address Social Challenges and Improve Lives.</strong></p>
+        <ul class="elig"><li>Digital Solutions for Education and Healthcare</li><li>Rural Development and Public Service Delivery</li><li>Social Inclusion and Accessibility</li><li>Community Empowerment</li><li>Technology for Disaster Management</li></ul>
+      </div>
+    </article>
+    <article class="glass lift card rv">
+      <div class="body"><h4>Theme 04: Sustainable Development and Environmental Solutions</h4>
+        <p><strong>Innovating Technology-Based Solutions for a Sustainable Future.</strong></p>
+        <ul class="elig"><li>Renewable Energy and Energy Efficiency</li><li>Smart Agriculture and Food Security</li><li>Waste Management and Recycling</li><li>Climate Change and Environmental Protection</li><li>Sustainable Infrastructure and Urban Solutions</li></ul>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="sec" id="about">
+  <div class="split">
+    <div class="rv"><div class="head"><h3>A national stage for young engineers</h3></div>
+      <div class="txt"><p>प्रतिज्ञा 2.0 is the second edition of the annual student-focused initiative of the Society of Engineering Students (SOES), organized at Far Western University. It brings technical and non-technical activities, competitions, innovation and exhibitions into one national platform.</p>
+      <p>Building on PRATIGYA Season 1, a two-day university-level student festival held in 2079, the second edition promotes innovation, research, teamwork and practical learning beyond the classroom. Participants connect with fellow students, professionals and the wider engineering community.</p>
+      <p>SOES, founded in 2013, also promotes initiatives including Engineering Darpan. Far Western University YouthMappers, established in 2024, contributes mapping, geospatial skills and collaborative capacity-building.</p></div></div>
+    <div class="cells pg rv">
+      <div><b>◆</b><h4>Purpose</h4><p>A national platform to showcase technical skills.</p></div>
+      <div><b>✦</b><h4>Innovation</h4><p>Fresh ideas that solve real problems.</p></div>
+      <div><b>⚙</b><h4>Engineering creativity</h4><p>Building, designing and making.</p></div>
+      <div><b>⬡</b><h4>National participation</h4><p>Colleges and schools from across Nepal.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="benefits">
+  <div class="head rv"><h3>Why take part?</h3><p>PRATIGYA 2.0 gives students a place to learn by doing, share their work and connect with peers from across Nepal.</p></div>
+  <div class="cells gl rv">
+    <div><b>01</b><h4>Build practical skills</h4><p>Apply classroom learning to a project, prototype, model or original idea.</p></div>
+    <div><b>02</b><h4>Practice presenting</h4><p>Explain your approach, demonstrate your work and respond to questions.</p></div>
+    <div><b>03</b><h4>Get feedback</h4><p>Hear perspectives from judges, visitors and fellow participants.</p></div>
+    <div><b>04</b><h4>Meet collaborators</h4><p>Connect with students and the wider engineering community from across Nepal.</p></div>
+  </div>
+</section>
+
+<section class="sec" id="program">
+  <div class="head rv"><h3>A three-phase national programme</h3><p>The proposal structures PRATIGYA 2.0 for continuous campus engagement, technical skill-building and a grand final showcase.</p></div>
+  <div class="cells gl rv">
+    <div><b>01</b><h4>Phase 1 · Panel Discussion</h4><p>Campus dialogue designed to exchange ideas, perspectives and experiences across engineering, technology and student innovation.</p></div>
+    <div><b>02</b><h4>Phase 2 · Main Events</h4><p><strong>TechNova 2026</strong> presents hardware prototypes, software applications, IoT devices and research posters under “Innovation Beyond Boundaries.”</p><p><strong>BUILDX 2026</strong> showcases structural engineering, IoT modelling, sustainable infrastructure testing and architectural design.</p><p><strong>Engineering Darpan Showcase</strong> features engineering literature, technical articles and student achievements before official publication.</p></div>
+    <div><b>03</b><h4>Phase 3 · Grand Closing Ceremony</h4><p>The official launch of Engineering Darpan, awards and certificate distribution, sponsor felicitation, cultural performances and formal closing remarks.</p></div>
+  </div>
+</section>
+
+<section class="sec" id="program-schedule">
+  <div class="head rv"><h3>Program schedule</h3><p>The official program schedule PDF will be shared here once it is ready.</p></div>
+  <div class="glass schedule-panel rv">
+    <h4>PRATIGYA 2.0 · 2026</h4>
+    <p>Detailed event timings and session information are coming soon. Please check back for the downloadable schedule.</p>
+    <button class="btn ghost" type="button" disabled aria-disabled="true">Schedule PDF coming soon</button>
+  </div>
+</section>
+
+<section class="sec" id="reach">
+  <div class="head rv"><h3>Our national participation target</h3><p>PRATIGYA 2.0 aims to engage students and institutions across Mahendranagar, Dhangadhi, the Far-Western region and Nepal.</p></div>
+  <div class="cells stats rv">
+    <div><b>5,000+</b><h4>People reached</h4></div>
+    <div><b>500K+</b><h4>Social reach</h4></div>
+    <div><b>15+</b><h4>Events &amp; activities</h4></div>
+    <div><b>30+</b><h4>Schools &amp; colleges</h4></div>
+    <div><b>400+</b><h4>Participants</h4></div>
+  </div>
+</section>
+
+<section class="sec" id="guidelines">
+  <div class="head rv"><h3>Participation &amp; event information</h3><p>Use this overview to start preparing. The organizing committee will publish confirmed rules and logistics before registration opens.</p></div>
+  <div class="cells gl rv">
+    <div><h4>Who can participate</h4><ul><li>Students from schools and colleges across Nepal are invited.</li><li>Choose the competition that matches your entry.</li><li>Age, grade and team-size requirements: <span class="ph">To be announced</span></li></ul></div>
+    <div><h4>Preparing your entry</h4><ul><li>Be ready to explain the problem, your approach and the outcome.</li><li>Ideathon themes are listed in the Idea-verse 2026 section.</li><li>Submission format and judging rubric: <span class="ph">To be announced</span></li></ul></div>
+    <div><h4>Event arrangements</h4><ul><li>Dates and registration deadline: <span class="ph">To be announced</span></li><li>Venue and schedule: see the Program schedule section; PDF coming soon.</li><li>Registration fee: NPR 2,000. Payment instructions and QR code will be announced.</li></ul></div>
+  </div>
+</section>
+
+<section class="sec" id="register">
+  <div class="glass regw rv">
+    <div class="regl"><h3>Take the next step</h3><p>Complete the event-specific online form. The registration fee is NPR 2,000; payment and QR instructions will be published shortly.</p><p>Registration status: <span class="ph">Submissions accepted for committee review</span></p></div>
+    <div class="rows">
+      <div class="row"><div><h4>Project Exhibition &amp; Model Making Competition</h4><p>Register a project, prototype or physical model under one competition.</p></div><button class="btn" data-reg="exhibition">Register now</button></div>
+      <div class="row"><div><h4>Idea-verse 2026</h4><p>Submit your team’s idea for the ideathon.</p></div><button class="btn" data-reg="hackathon">Register now</button></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="sec" id="gallery">
+  <div class="head rv">
+    <span class="gallery-eyebrow">MEMORIES & MOMENTS</span>
+    <h3>PRATIGYA Season 1 Gallery</h3>
+    <p>
+      Highlights from the first season, a two-day university-level
+      student festival organized in 2079 by SOES, School of Engineering,
+      Far Western University.
+    </p>
+  </div>
+
+  <div class="gallery-wrapper rv">
+    <div class="gallery-top">
+      <span class="gallery-count" id="gallery-count">07 PHOTOGRAPHS</span>
+      <span class="gallery-subtitle">A glimpse into innovation and creativity</span>
+    </div>
+
+    <div class="gallery" id="pratigya-gallery" aria-live="polite"></div>
+
+    <div class="gallery-footer">
+      <span>PRATIGYA SEASON 1 · 2079</span>
+      <span>Captured moments. Lasting memories.</span>
+    </div>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="gallery-lightbox" id="gallery-lightbox"
+     role="dialog" aria-modal="true"
+     aria-label="Image preview" aria-hidden="true">
+
+  <button class="lb-close" id="lb-close"
+          aria-label="Close image preview">&times;</button>
+
+          
+  <button class="lb-nav lb-prev" id="lb-prev"
+          aria-label="Previous image">&#10094;</button>
+
+  <div class="lb-content">
+    <img id="lb-image" src="" alt="">
+    <div class="lb-caption">
+      <span id="lb-title"></span>
+      <span id="lb-counter"></span>
+    </div>
+  </div>
+
+  <button class="lb-nav lb-next" id="lb-next"
+          aria-label="Next image">&#10095;</button>
+</div>
+
+<style>
+/* ==========================
+   PRATIGYA GALLERY
+========================== */
+
+#gallery {
+  position: relative;
+  overflow: hidden;
+}
+
+.gallery-eyebrow {
+  display: inline-block;
+  color: #b58b35;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+}
+
+#gallery .head h3 {
+  font-size: clamp(30px, 5vw, 48px);
+  font-weight: 800;
+  letter-spacing: -1.5px;
+}
+
+#gallery .head p {
+  max-width: 720px;
+  line-height: 1.8;
+}
+
+.gallery-wrapper {
+  max-width: 1250px;
+  margin: 45px auto 0;
+}
+
+.gallery-top,
+.gallery-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.gallery-count {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #b58b35;
+}
+
+.gallery-subtitle,
+.gallery-footer {
+  font-size: 12px;
+  color: #858585;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 230px;
+  grid-auto-flow: dense;
+  gap: 15px;
+}
+
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 13px;
+  background: #e9edf4;
+  cursor: pointer;
+  isolation: isolate;
+}
+
+.gallery-item:nth-child(1),
+.gallery-item:nth-child(7) {
+  grid-row: span 2;
+}
+
+.gallery-item:nth-child(4) {
+  grid-column: span 2;
+}
+
+.gallery-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .65s cubic-bezier(.2,.7,.2,1);
+}
+
+.gallery-item:hover img {
+  transform: scale(1.07);
+}
+
+.gallery-item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(8, 20, 43, .88),
+    rgba(8, 20, 43, .08) 55%,
+    transparent
+  );
+  opacity: .8;
+  transition: opacity .3s ease;
+}
+
+.gallery-item:hover::after {
+  opacity: 1;
+}
+
+.gallery-item-info {
+  position: absolute;
+  z-index: 2;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20px;
+  color: white;
+  transform: translateY(5px);
+  transition: transform .3s ease;
+}
+
+.gallery-item:hover .gallery-item-info {
+  transform: translateY(0);
+}
+
+.gallery-item-info small {
+  display: block;
+  color: #e6c57d;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 6px;
+}
+
+.gallery-item-info h4 {
+  font-size: 17px;
+  font-weight: 750;
+  margin: 0;
+}
+
+.gallery-zoom {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 3;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255,255,255,.92);
+  color: #17345e;
+  opacity: 0;
+  transform: scale(.8);
+  transition: .3s ease;
+  font-size: 18px;
+}
+
+.gallery-item:hover .gallery-zoom {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.gallery-footer {
+  border-top: 1px solid rgba(120,130,150,.2);
+  padding-top: 18px;
+  margin-top: 22px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* ==========================
+   LIGHTBOX
+========================== */
+
+.gallery-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: rgba(5, 10, 22, .96);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 55px 75px;
+  opacity: 0;
+  visibility: hidden;
+  transition: .3s ease;
+}
+
+.gallery-lightbox.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.lb-content {
+  max-width: 1100px;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.lb-content img {
+  max-width: 100%;
+  max-height: calc(100% - 55px);
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: 0 15px 60px rgba(0,0,0,.4);
+}
+
+.lb-caption {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  color: white;
+  font-size: 13px;
+  padding-top: 17px;
+}
+
+.lb-caption span:last-child {
+  color: #d8b86b;
+}
+
+.lb-close,
+.lb-nav {
+  position: absolute;
+  border: 0;
+  cursor: pointer;
+  color: white;
+  background: rgba(255,255,255,.12);
+  display: grid;
+  place-items: center;
+  transition: .2s ease;
+}
+
+.lb-close:hover,
+.lb-nav:hover {
+  background: #b58b35;
+}
+
+.lb-close {
+  top: 20px;
+  right: 25px;
+  font-size: 34px;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+}
+
+.lb-nav {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  font-size: 19px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.lb-prev { left: 22px; }
+.lb-next { right: 22px; }
+
+/* ==========================
+   RESPONSIVE
+========================== */
+
+@media(max-width:850px) {
+  .gallery {
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    grid-auto-rows: 210px;
+  }
+
+  .gallery-item:nth-child(4) {
+    grid-column: span 1;
+  }
+}
+
+@media(max-width:550px) {
+  .gallery {
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: 160px;
+    gap: 9px;
+  }
+
+  .gallery-item:nth-child(1),
+  .gallery-item:nth-child(7) {
+    grid-row: span 2;
+  }
+
+  .gallery-item-info {
+    padding: 10px;
+  }
+
+  .gallery-item-info h4 {
+    font-size: 12px;
+  }
+
+  .gallery-item-info small {
+    font-size: 8px;
+  }
+
+  .gallery-zoom {
+    opacity: 1;
+    width: 29px;
+    height: 29px;
+    font-size: 14px;
+    top: 8px;
+    right: 8px;
+  }
+
+  .gallery-lightbox {
+    padding: 60px 42px;
+  }
+
+  .lb-prev { left: 5px; }
+  .lb-next { right: 5px; }
+
+  .lb-nav {
+    width: 35px;
+    height: 35px;
+    font-size: 14px;
+  }
+
+  .gallery-footer {
+    font-size: 9px;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  .gallery-item img,
+  .gallery-item::after,
+  .gallery-item-info,
+  .gallery-lightbox {
+    transition: none;
+  }
+}
+</style>
+
+<script>
+/* ==========================
+   GALLERY IMAGE DATA
+========================== */
+
+const pratigyaPhotos = [
+  {
+    src: "D:\\Pratigya2.O\\public\\pratigya-season1\\image-1.jpg",
+    title: "Official Ceremony",
+    category: "EVENT HIGHLIGHTS",
+    alt: "Official book handover ceremony"
+  },
+  {
+    src: "D:\\Pratigya2.O\\public\\pratigya-season1\\image-2.jpg",
+    title: "Project Demonstration",
+    category: "PROJECT EXHIBITION",
+    alt: "Students presenting an exhibition project"
+  },
+  {
+    src: "D:\\Pratigya2.O\\public\\pratigya-season1\\image-3.jpg",
+    title: "Engineering Innovation",
+    category: "STUDENT PROJECTS",
+    alt: "Student demonstrating an engineering model"
+  },
+  {
+    src: "D:\\Pratigya2.O\\public\\pratigya-season1\\image-4.jpg",
+    title: "Madan Chowk Model",
+    category: "CIVIL ENGINEERING",
+    alt: "Madan Chowk infrastructure model"
+  },
+  {
+    src: "D:\\Pratigya2.O\\public\\pratigya-season1\\image-5.jpg",
+    title: "Infrastructure Design",
+    category: "ENGINEERING MODELS",
+    alt: "Students presenting an infrastructure model"
+  },
+  {
+    src: "D:\\Pratigya2.O\\public\\pratigya-season1\\image-6.jpg",
+    title: "Bridge Engineering",
+    category: "CIVIL ENGINEERING",
+    alt: "Bridge and landscape engineering model"
+  },
+  {
+    src: "D:\\Pratigya2.O\\public\\pratigya-season1\\image-7.jpg",
+    title: "Smart City Projects",
+    category: "INNOVATION SHOWCASE",
+    alt: "Smart city and renewable energy model"
+  }
+];
+
+/* ==========================
+   RENDER GALLERY
+========================== */
+
+const gallery = document.getElementById("pratigya-gallery");
+const lightbox = document.getElementById("gallery-lightbox");
+const lbImage = document.getElementById("lb-image");
+const lbTitle = document.getElementById("lb-title");
+const lbCounter = document.getElementById("lb-counter");
+
+let currentImage = 0;
+let lastFocusedElement = null;
+
+document.getElementById("gallery-count").textContent =
+  `${String(pratigyaPhotos.length).padStart(2,"0")} PHOTOGRAPHS`;
+
+pratigyaPhotos.forEach((photo, index) => {
+  const item = document.createElement("button");
+
+  item.type = "button";
+  item.className = "gallery-item";
+  item.setAttribute("aria-label", `View ${photo.title}`);
+
+  item.innerHTML = `
+    <img
+      src="${photo.src}"
+      alt="${photo.alt}"
+      loading="lazy"
+      decoding="async"
+    >
+
+    <span class="gallery-zoom" aria-hidden="true">↗</span>
+
+    <div class="gallery-item-info">
+      <small>${photo.category}</small>
+      <h4>${photo.title}</h4>
+    </div>
+  `;
+
+  item.addEventListener("click", () => openLightbox(index));
+  gallery.appendChild(item);
+});
+
+/* ==========================
+   LIGHTBOX FUNCTIONS
+========================== */
+
+function openLightbox(index) {
+  currentImage = index;
+  lastFocusedElement = document.activeElement;
+  updateLightbox();
+
+  lightbox.classList.add("active");
+  lightbox.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+
+  document.getElementById("lb-close").focus();
+}
+
+function updateLightbox() {
+  const photo = pratigyaPhotos[currentImage];
+
+  lbImage.src = photo.src;
+  lbImage.alt = photo.alt;
+  lbTitle.textContent = photo.title;
+  lbCounter.textContent =
+    `${currentImage + 1} / ${pratigyaPhotos.length}`;
+}
+
+function closeLightbox() {
+  lightbox.classList.remove("active");
+  lightbox.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+
+  if (lastFocusedElement) lastFocusedElement.focus();
+}
+
+function nextImage() {
+  currentImage = (currentImage + 1) % pratigyaPhotos.length;
+  updateLightbox();
+}
+
+function previousImage() {
+  currentImage =
+    (currentImage - 1 + pratigyaPhotos.length) %
+    pratigyaPhotos.length;
+
+  updateLightbox();
+}
+
+/* BUTTON EVENTS */
+
+document.getElementById("lb-close")
+  .addEventListener("click", closeLightbox);
+
+document.getElementById("lb-next")
+  .addEventListener("click", nextImage);
+
+document.getElementById("lb-prev")
+  .addEventListener("click", previousImage);
+
+lightbox.addEventListener("click", (event) => {
+  if (event.target === lightbox) closeLightbox();
+});
+
+/* KEYBOARD NAVIGATION */
+
+document.addEventListener("keydown", (event) => {
+  if (!lightbox.classList.contains("active")) return;
+
+  if (event.key === "Escape") closeLightbox();
+  if (event.key === "ArrowRight") nextImage();
+  if (event.key === "ArrowLeft") previousImage();
+});
+</script>
+
+
+<section class="sec" id="sponsors">
+  <div class="head rv"><h3>Sponsorship opportunities</h3><p>Sponsorship connects your organization with 5,000+ visitors, 500K+ social media reach and a focused audience of students, professionals and industry leaders.</p></div>
+  <div class="sponsors rv">
+    <article class="glass"><h4>Title Sponsor</h4><p>Highest visibility, an 8 ft × 8 ft main-centre stall, dedicated stage time and event branding integration.</p></article>
+    <article class="glass"><h4>Powered By</h4><p>Comprehensive digital and print integration, a 5 ft × 5 ft high-traffic stall and stage recognition.</p></article>
+    <article class="glass"><h4>In Association With</h4><p>Print and social-media brand integration, promotional video support and closing ceremony recognition.</p></article>
+    <article class="glass"><h4>Partner Sponsor</h4><p>Venue presence, dedicated social media promotion and a certificate of appreciation.</p></article>
+    <article class="glass"><h4>Supported By</h4><p>Brand visibility across event materials and formal sponsor recognition.</p></article>
+    <article class="glass"><h4>General Sponsor</h4><p>Social media and event-graphic branding with formal appreciation.</p></article>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="head rv"><h3>Frequently asked questions</h3></div>
+  <div class="faq">
+    <div class="glass fq rv"><button aria-expanded="false">Who can participate?<span>+</span></button><div class="fa"><div><p>प्रतिज्ञा 2.0 is open to all colleges and schools across Nepal.</p></div></div></div>
+    <div class="glass fq rv"><button aria-expanded="false">How do I register?<span>+</span></button><div class="fa"><div><p>Choose your competition in the Registration section and complete its online form. Your submission will be saved for committee review; event dates and logistics will be announced separately.</p></div></div></div>
+    <div class="glass fq rv"><button aria-expanded="false">What is the registration fee and how can I pay?<span>+</span></button><div class="fa"><div><p>The registration fee is NPR 2,000. Cash, bank transfer and mobile wallet are available. Official bank/wallet instructions and the QR code will be shared shortly; do not pay to unverified accounts.</p></div></div></div>
+    <div class="glass fq rv"><button aria-expanded="false">When and where is the event?<span>+</span></button><div class="fa"><div><p>The event dates and venue will be published in an official update when confirmed. The program schedule PDF will be added to the Program schedule section.</p></div></div></div>
+    <div class="glass fq rv"><button aria-expanded="false">What is Idea-verse 2026?<span>+</span></button><div class="fa"><div><p>Idea-verse 2026 is the ideathon at PRATIGYA 2.0. Participants develop and pitch solutions under one of the four published themes; schedule and detailed rules will be shared by the committee.</p></div></div></div>
+    <div class="glass fq rv"><button aria-expanded="false">Who do I contact with questions?<span>+</span></button><div class="fa"><div><p>Contact the School of Engineering, Far Western University, using the email or phone details below.</p></div></div></div>
+  </div>
+</section>
+
+<section class="sec" id="contact">
+  <div class="head rv"><h3>Organizing committee</h3><p>Reach the team at the School of Engineering, Far Western University.</p></div>
+  <div class="cards">
+    <div class="glass lift ct rv"><h4>Organized by</h4><p>School of Engineering</p><p>Far Western University, Nepal</p></div>
+    <div class="glass lift ct rv"><h4>Email enquiries</h4><p><a href="mailto:societyofengineeringstudent@gmail.com">societyofengineeringstudent@gmail.com</a></p><p><a href="mailto:Pradeepnathofficial@gmail.com">Pradeepnathofficial@gmail.com</a></p><br><a href="mailto:societyofengineeringstudent@gmail.com" class="btn ghost sm">Send an email</a></div>
+    <div class="glass lift ct rv"><h4>Phone enquiries</h4><p><a href="tel:+9779868813091">+977 986-881-3091</a></p><br><a href="tel:+9779868813091" class="btn ghost sm">Call the committee</a></div>
+    <div class="glass lift ct rv"><h4>Pratigya Coordinator</h4><p>Pradeep Nath</p><p><a href="tel:+9779868813091">+977 986-881-3091</a></p></div>
+    <div class="glass lift ct rv"><h4>SOES President</h4><p>Lokesh Joshi</p><p><a href="tel:+9779868534261">+977 986-853-4261</a></p></div>
+    <div class="glass lift ct rv"><h4>Official Facebook</h4><p>Society of Engineering Students</p><p><a href="https://www.facebook.com/Society-Of-Engineering-Students-Far-Western-University" target="_blank" rel="noopener">View the SOES page</a></p></div>
+  </div>
+</section>
+
+<footer>
+  <div class="fg">
+    <div><div class="brand dev" style="display:inline-block">प्रतिज्ञा 2.0</div><p style="margin-top:10px">Nepal National Tech-Fest &amp; Exhibition. Organized by the School of Engineering, Far Western University, Nepal.</p></div>
+    <div><h5>Institution</h5><a href="https://fwu.edu.np" target="_blank" rel="noopener">Far Western University</a><a href="#about">School of Engineering</a><a href="#contact">Contact: <span class="ph">+977-9868813091</span></a></div>
+    <div><h5>Updates</h5><p>Follow the official SOES and Far Western University channels for event announcements.</p><a href="https://www.facebook.com/Society-Of-Engineering-Students-Far-Western-University" target="_blank" rel="noopener">SOES on Facebook</a><a href="mailto:societyofengineeringstudent@gmail.com">Send an email</a></div>
+  </div>
+  <div class="cr">© 2026 School of Engineering, Far Western University, Nepal. All rights reserved.</div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<dialog class="registration-dialog" id="registration-dialog" aria-labelledby="registration-title">
+  <div class="dialog-head">
+    <div><h2 id="registration-title">Competition registration</h2><p id="registration-subtitle">Complete the form to submit your entry.</p></div>
+    <button class="dialog-close" id="registration-close" type="button" aria-label="Close registration form">×</button>
+  </div>
+  <form class="registration-form" id="registration-form">
+    <p class="registration-feedback" id="registration-feedback" role="status" aria-live="polite"></p>
+    <div class="registration-fields" id="registration-fields">
+      <input type="hidden" name="competition" id="registration-competition">
+      <div class="form-grid">
+        <label class="form-field">Team leader full name
+          <input name="fullName" autocomplete="name" maxlength="160" required>
+        </label>
+        <label class="form-field">Email address
+          <input name="email" type="email" autocomplete="email" maxlength="254" required>
+        </label>
+        <label class="form-field">Mobile number
+          <input name="phone" type="tel" autocomplete="tel" maxlength="32" placeholder="+977 98XXXXXXXX" required>
+        </label>
+        <label class="form-field">School or college
+          <input name="institution" autocomplete="organization" maxlength="180" required>
+        </label>
+        <label class="form-field">Education level
+          <select name="educationLevel" required>
+            <option value="">Select your level</option><option value="school">School</option><option value="undergraduate">Undergraduate</option><option value="graduate">Graduate</option><option value="other">Other</option>
+          </select>
+        </label>
+        <label class="form-field">District or municipality
+          <input name="location" maxlength="120" required>
+        </label>
+        <label class="form-field">Team name
+          <input name="teamName" maxlength="120" required>
+        </label>
+        <label class="form-field full">Other team members
+          <textarea name="teamMembers" maxlength="2000" placeholder="Enter one member name per line (optional)"></textarea>
+          <span class="form-help">Add your teammates; the team leader is already included above.</span>
+        </label>
+      </div>
+      <fieldset class="registration-section" data-details="exhibition" disabled hidden>
+        <legend>Project Exhibition / Model Making entry</legend>
+        <p class="form-intro">Present a project, prototype or physical model that addresses a real need. Select an exhibition theme, explain the problem and how your entry works, and include a demo link if available. Team-size and display requirements will be announced by the committee.</p>
+        <div class="form-grid">
+          <label class="form-field full">Competition theme
+            <select name="theme" required><option value="">Select a theme</option><option value="theme1">Theme 1: Sustainable and Climate-Resilient Infrastructure</option><option value="theme2">Theme 2: Smart Cities and Intelligent Built Environment</option><option value="theme3">Theme 3: Innovative Architecture and Future Habitat</option></select>
+          </label>
+          <label class="form-field">Project title
+            <input name="projectTitle" maxlength="160" required>
+          </label>
+          <label class="form-field">Project area
+            <select name="projectArea" required><option value="">Select an area</option><option value="software">Software</option><option value="hardware">Hardware</option><option value="iot">Internet of Things</option><option value="research">Research</option><option value="other">Other</option></select>
+          </label>
+          <label class="form-field full">Project summary
+            <textarea name="projectSummary" maxlength="3000" required placeholder="What problem does it address, and how does your project work?"></textarea>
+          </label>
+          <label class="form-field full">Demo or project link <span class="form-help">Optional; use an http or https link.</span>
+            <input name="demoUrl" type="url" maxlength="500" placeholder="https://">
+          </label>
+        </div>
+      </fieldset>
+      <fieldset class="registration-section" data-details="hackathon" disabled hidden>
+        <legend>Idea-verse 2026 ideathon entry</legend>
+        <p class="form-intro">Choose one of the four ideathon themes, describe the real-world problem and who it affects, then outline your proposed solution and the tools or technologies you may use. Prepare to pitch the idea; team-size and presentation rules will be announced by the committee.</p>
+        <div class="form-grid">
+          <label class="form-field">Ideathon theme
+            <select name="preferredTheme" required><option value="">Select a theme</option><option value="theme1">Theme 01: Digital Innovation and Emerging Technologies</option><option value="theme2">Theme 02: Entrepreneurship and Business Innovation</option><option value="theme3">Theme 03: Social Innovation and Community Development</option><option value="theme4">Theme 04: Sustainable Development and Environmental Solutions</option></select>
+          </label>
+          <label class="form-field full">Problem you want to solve
+            <textarea name="problemStatement" maxlength="3000" required placeholder="Describe the problem and who it affects."></textarea>
+          </label>
+          <label class="form-field full">Planned tools or technologies
+            <textarea name="techStack" maxlength="1000" required placeholder="For example: web, mobile, IoT, machine learning, or hardware."></textarea>
+          </label>
+        </div>
+      </fieldset>
+      <fieldset class="registration-section">
+        <legend>Registration payment</legend>
+        <p class="form-intro"><strong>Registration fee: NPR 2,000.</strong> Cash, bank transfer and mobile wallet are available. Bank/wallet payment details and the QR code will be shared shortly; please do not pay to unverified accounts.</p>
+        <div class="form-grid">
+          <label class="form-field">Preferred payment method
+            <select name="paymentMethod" id="payment-method" required>
+              <option value="">Select a payment method</option>
+              <option value="cash">Cash / on-site</option>
+              <option value="bank_transfer">Bank transfer</option>
+              <option value="mobile_wallet">Mobile wallet</option>
+            </select>
+          </label>
+          <label class="form-field full" id="payment-reference-field" hidden>Transaction / reference number
+            <input name="paymentReference" id="payment-reference" maxlength="120" placeholder="Enter the reference if you have already paid" disabled>
+            <span class="form-help">Optional. Add this after using the official bank or wallet instructions.</span>
+          </label>
+        </div>
+      </fieldset>
+      <label class="registration-consent"><input name="consent" type="checkbox" required> I agree that the organizing committee may use these details to review and contact me about this registration.</label>
+      <div class="registration-actions">
+        <button class="btn ghost" id="registration-cancel" type="button">Cancel</button>
+        <button class="btn" id="registration-submit" type="submit">Submit registration</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<script>
+var NAMES={exhibition:"Project Exhibition & Model Making Competition",hackathon:"Idea-verse 2026"};
+var $=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+var toastEl=document.getElementById("toast"),tt;
+function toast(m){toastEl.textContent=m;toastEl.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){toastEl.classList.remove("on")},3200)}
+var registrationDialog=document.getElementById("registration-dialog"),registrationForm=document.getElementById("registration-form");
+var registrationFields=document.getElementById("registration-fields"),registrationFeedback=document.getElementById("registration-feedback");
+var registrationSubmit=document.getElementById("registration-submit"),lastRegistrationTrigger=null;
+var paymentMethod=document.getElementById("payment-method"),paymentReferenceField=document.getElementById("payment-reference-field");
+var paymentReference=document.getElementById("payment-reference");
+function updatePaymentReference(){
+  var digital=paymentMethod.value==="bank_transfer"||paymentMethod.value==="mobile_wallet";
+  paymentReferenceField.hidden=!digital;
+  paymentReference.disabled=!digital;
+}
+paymentMethod.addEventListener("change",updatePaymentReference);
+function openRegistration(competition,trigger){
+  lastRegistrationTrigger=trigger;
+  document.getElementById("registration-title").textContent=NAMES[competition]+" registration";
+  document.getElementById("registration-subtitle").textContent="Complete the form to submit your entry for committee review.";
+  document.getElementById("registration-competition").value=competition;
+  $("[data-details]").forEach(function(section){var active=section.dataset.details===competition;section.hidden=!active;section.disabled=!active});
+  registrationDialog.showModal();
+  var first=registrationForm.querySelector('input[name="fullName"]');if(first)first.focus();
+}
+$("[data-reg]").forEach(function(b){b.addEventListener("click",function(){openRegistration(b.dataset.reg,b)})});
+document.getElementById("registration-close").addEventListener("click",function(){registrationDialog.close()});
+document.getElementById("registration-cancel").addEventListener("click",function(){registrationDialog.close()});
+registrationDialog.addEventListener("close",function(){
+  registrationForm.reset();registrationFields.hidden=false;registrationFeedback.textContent="";registrationFeedback.classList.remove("success");
+  updatePaymentReference();
+  registrationSubmit.disabled=false;registrationSubmit.textContent="Submit registration";
+  if(lastRegistrationTrigger)lastRegistrationTrigger.focus();
+});
+registrationForm.addEventListener("submit",async function(e){
+  e.preventDefault();registrationFeedback.textContent="";registrationFeedback.classList.remove("success");
+  registrationSubmit.disabled=true;registrationSubmit.textContent="Submitting…";
+  var payload=Object.fromEntries(new FormData(registrationForm).entries());payload.consent=registrationForm.elements.consent.checked;
+  try{
+    var response=await fetch("/api/event-registrations",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+    var result=await response.json();
+    if(!response.ok)throw new Error(result.error||"Registration could not be submitted.");
+    registrationFeedback.textContent="Registration received. Save your confirmation code: "+result.registrationCode+". The organizing committee will review your submission.";
+    registrationFeedback.classList.add("success");registrationFields.hidden=true;
+  }catch(error){
+    registrationFeedback.textContent=error.message||"Unable to reach the registration service. Please try again.";
+    registrationSubmit.disabled=false;registrationSubmit.textContent="Submit registration";
+  }
+});
+$("[data-soon]").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();toast(a.dataset.soon+" link will be added by the organizers.")})});
+var nav=document.getElementById("nav"),prog=document.getElementById("prog"),links=document.getElementById("links"),burger=document.getElementById("burger");
+function onScroll(){var h=document.documentElement,m=h.scrollHeight-h.clientHeight;nav.classList.toggle("sc",window.scrollY>30);prog.style.transform="scaleX("+(m>0?window.scrollY/m:0)+")"}
+window.addEventListener("scroll",onScroll,{passive:true});onScroll();
+function setMenu(o){links.classList.toggle("open",o);burger.setAttribute("aria-expanded",o);burger.setAttribute("aria-label",o?"Close menu":"Open menu");burger.textContent=o?"✕":"☰"}
+burger.addEventListener("click",function(){setMenu(!links.classList.contains("open"))});
+$("a",links).forEach(function(a){a.addEventListener("click",function(){setMenu(false)})});
+if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.1});
+  $(".rv").forEach(function(el,i){el.style.transitionDelay=(i%3)*100+"ms";io.observe(el)})}else{$(".rv").forEach(function(el){el.classList.add("in")})}
+$(".glass").forEach(function(c){c.addEventListener("pointermove",function(e){var r=c.getBoundingClientRect();c.style.setProperty("--x",e.clientX-r.left+"px");c.style.setProperty("--y",e.clientY-r.top+"px")})});
+var hero=document.getElementById("top"),stack=document.getElementById("stack");
+hero.addEventListener("pointermove",function(e){var r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+  hero.style.setProperty("--mx",x*100+"%");hero.style.setProperty("--my",y*100+"%");
+  stack.style.setProperty("--ry",(x-.5)*22+"deg");stack.style.setProperty("--rx",(y-.5)*-14+"deg")});
+$(".fq").forEach(function(q){var b=q.querySelector("button");b.addEventListener("click",function(){
+  var o=!q.classList.contains("open");$(".fq").forEach(function(x){x.classList.remove("open");x.querySelector("button").setAttribute("aria-expanded","false")});
+  if(o){q.classList.add("open");b.setAttribute("aria-expanded","true")}})});
+</script>
+</body>
+</html>
